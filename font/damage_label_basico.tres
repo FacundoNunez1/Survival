@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://qjvs3rs8ehgd"]
+
+[ext_resource type="FontFile" uid="uid://bptcmvag30qfh" path="res://font/Silkscreen-Regular.ttf" id="1_a676c"]
+
+[resource]
+font = ExtResource("1_a676c")
+font_size = 8
+outline_size = 1

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://m0yup6wfc62o"]
+
+[ext_resource type="PackedScene" uid="uid://b3k5bx27ux4nc" path="res://player.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://cnubmufojs5jj" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://chk73c6sfv84q" path="res://enemy.tscn" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://cwp6eska38fje" path="res://assets/bgazul.png" id="3_feb5d"]
+
+[node name="game" type="Node2D" unique_id=2141728011]
+script = ExtResource("1_fc0e3")
+
+[node name="Player" parent="." unique_id=616626928 instance=ExtResource("1_e2o6t")]
+
+[node name="Enemy" parent="." unique_id=1530289838 instance=ExtResource("2_feb5d")]
+position = Vector2(276, 121)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1922066521]
+z_index = -2686
+texture_filter = 1
+offset_left = -15.0
+offset_top = -28.0
+offset_right = 809.0
+offset_bottom = 628.0
+mouse_filter = 2
+texture = ExtResource("3_feb5d")
+stretch_mode = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=167668791]
+wait_time = 1.4739999999999998
+autostart = true

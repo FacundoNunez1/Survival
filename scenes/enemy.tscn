@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://chk73c6sfv84q"]
+
+[ext_resource type="Script" uid="uid://6luy8t70gr8h" path="res://script/enemy.gd" id="1_5uy6h"]
+[ext_resource type="Texture2D" uid="uid://b16al5sk2lwhl" path="res://assets/player.png" id="2_c4w8v"]
+[ext_resource type="Script" uid="uid://cfi0m5au61iga" path="res://script/damage_number_spawner.gd" id="3_xwavj"]
+[ext_resource type="LabelSettings" uid="uid://qjvs3rs8ehgd" path="res://font/damage_label_basico.tres" id="4_nenq2"]
+
+[sub_resource type="Animation" id="Animation_iifgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_epg4t"]
+resource_name = "Take_damage"
+length = 0.35
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 0.5, 2, 1),
+"update": 1,
+"values": [2, 3, 3, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.35),
+"transitions": PackedFloat32Array(0.5, 2, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3yqyl"]
+_data = {
+&"RESET": SubResource("Animation_iifgy"),
+&"Take_damage": SubResource("Animation_epg4t")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wujgv"]
+size = Vector2(12, 12)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1530289838 groups=["enemy"]]
+z_index = 123
+z_as_relative = false
+script = ExtResource("1_5uy6h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617974376]
+texture_filter = 1
+texture = ExtResource("2_c4w8v")
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=989287862]
+libraries/ = SubResource("AnimationLibrary_3yqyl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1104887523]
+shape = SubResource("RectangleShape2D_wujgv")
+
+[node name="DamageNumberSpawner" type="Node2D" parent="." unique_id=1306686378]
+texture_filter = 1
+script = ExtResource("3_xwavj")
+label_settings = ExtResource("4_nenq2")
+metadata/_custom_type_script = "uid://cfi0m5au61iga"
