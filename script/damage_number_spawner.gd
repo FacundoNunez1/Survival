@@ -36,4 +36,4 @@ func spawn_label(number:float, critical_hit:bool = false)-> void:
 
 
 
-	
+	 

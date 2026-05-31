@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dqatinm0h36sc"]
+
+[ext_resource type="Script" uid="uid://da5eibpmllheo" path="res://script/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="LabelSettings" uid="uid://b3tsyeu63k15v" path="res://font/title.tres" id="2_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://blvy1s64c2y5u" path="res://assets/bgflower.png" id="3_8ln24"]
+
+[node name="MainMenu" type="Node2D" unique_id=717037103]
+script = ExtResource("1_bqqt6")
+
+[node name="Title" type="Label" parent="." unique_id=2064218598]
+offset_left = -34.0
+offset_top = 16.0
+offset_right = 1886.0
+offset_bottom = 516.0
+theme_override_font_sizes/font_size = 300
+text = "Survival"
+label_settings = ExtResource("2_bqqt6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1049162135]
+offset_top = 500.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="MainButtons" type="VBoxContainer" parent="CenterContainer" unique_id=1134710996]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="play" type="Button" parent="CenterContainer/MainButtons" unique_id=427856314]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+action_mode = 0
+text = "play"
+
+[node name="settings" type="Button" parent="CenterContainer/MainButtons" unique_id=1556302914]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Settings"
+
+[node name="creddits" type="Button" parent="CenterContainer/MainButtons" unique_id=1948808598]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Creddits"
+
+[node name="quit" type="Button" parent="CenterContainer/MainButtons" unique_id=1512895084]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Exit"
+
+[node name="SettingsMenu" type="VBoxContainer" parent="CenterContainer" unique_id=1961549876]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="back" type="Button" parent="CenterContainer/SettingsMenu" unique_id=114616518]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "back"
+
+[node name="Fullscreen" type="CheckBox" parent="CenterContainer/SettingsMenu" unique_id=1091491566]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Fullscreen"
+
+[node name="CreditsMenu" type="VBoxContainer" parent="CenterContainer" unique_id=1079279133]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CenterContainer/CreditsMenu" unique_id=499874222]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 139
+text = "a game by mis dos huevitos"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="back" type="Button" parent="CenterContainer/CreditsMenu" unique_id=240846659]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "back"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=926843832]
+z_index = -894
+offset_right = 2022.0
+offset_bottom = 1109.0
+texture = ExtResource("3_8ln24")
+stretch_mode = 1
+
+[connection signal="pressed" from="CenterContainer/MainButtons/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/creddits" to="." method="_on_creddits_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CenterContainer/SettingsMenu/back" to="." method="_on_back_pressed"]
+[connection signal="toggled" from="CenterContainer/SettingsMenu/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="CenterContainer/CreditsMenu/back" to="." method="_on_back_pressed"]
