@@ -28,17 +28,19 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="play" type="Button" parent="CenterContainer/MainButtons" unique_id=427856314]
+z_index = 12
 layout_mode = 2
 theme_override_font_sizes/font_size = 75
-action_mode = 0
 text = "play"
 
 [node name="settings" type="Button" parent="CenterContainer/MainButtons" unique_id=1556302914]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 75
 text = "Settings"
 
 [node name="creddits" type="Button" parent="CenterContainer/MainButtons" unique_id=1948808598]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 75
 text = "Creddits"
@@ -86,15 +88,17 @@ theme_override_font_sizes/font_size = 75
 text = "back"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=926843832]
+visible = false
+top_level = true
 z_index = -894
 offset_right = 2022.0
 offset_bottom = 1109.0
+scale = Vector2(1.0037026, 1.0083007)
 texture = ExtResource("3_8ln24")
+expand_mode = 1
 stretch_mode = 1
 
 [connection signal="pressed" from="CenterContainer/MainButtons/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CenterContainer/MainButtons/settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CenterContainer/MainButtons/creddits" to="." method="_on_creddits_pressed"]
 [connection signal="pressed" from="CenterContainer/MainButtons/quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="CenterContainer/SettingsMenu/back" to="." method="_on_back_pressed"]
 [connection signal="toggled" from="CenterContainer/SettingsMenu/Fullscreen" to="." method="_on_fullscreen_toggled"]
