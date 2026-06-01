@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cawmys8rwew10"]
+
+[ext_resource type="Script" uid="uid://c158ihnnxtx4v" path="res://script/pause_menu.gd" id="1_n87rw"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1020091197]
+process_mode = 3
+script = ExtResource("1_n87rw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=371168459]
+offset_right = 1941.0
+offset_bottom = 1066.0
+scale = Vector2(1.0792187, 1.1379662)
+color = Color(0, 0.1882353, 0.4627451, 0.60784316)
+
+[node name="Resume" type="Button" parent="." unique_id=493145907]
+z_index = 12
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.5
+offset_top = -55.5
+offset_right = 79.5
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 75
+text = "Resume"
+
+[connection signal="pressed" from="Resume" to="." method="_on_resume_pressed"]
