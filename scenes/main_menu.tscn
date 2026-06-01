@@ -88,12 +88,12 @@ theme_override_font_sizes/font_size = 75
 text = "back"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=926843832]
-visible = false
 top_level = true
 z_index = -894
 offset_right = 2022.0
 offset_bottom = 1109.0
 scale = Vector2(1.0037026, 1.0083007)
+mouse_filter = 2
 texture = ExtResource("3_8ln24")
 expand_mode = 1
 stretch_mode = 1

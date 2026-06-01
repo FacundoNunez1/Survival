@@ -24,5 +24,5 @@ func spawn_enemy():
 	enemy.tree_exited.connect(_on_enemy_died)
 
 func _on_enemy_died():
-sssssssss	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	spawn_enemy()
