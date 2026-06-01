@@ -14,7 +14,8 @@ func _on_play_pressed():
 	#$CenterContainer/CreditsMenu.visible = true
 
 
-func _on_quit_pressed():
+func _on_quit_pressed()-> void:
+	print("quit pulsado")
 	get_tree().quit()
 
 
