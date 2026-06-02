@@ -68,11 +68,13 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wujgv"]
-size = Vector2(12, 12)
+size = Vector2(9.875, 9.96875)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1530289838 groups=["enemy"]]
 z_index = 123
 z_as_relative = false
+collision_layer = 3
+collision_mask = 0
 script = ExtResource("1_5uy6h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617974376]
@@ -86,6 +88,7 @@ frame = 2
 libraries/ = SubResource("AnimationLibrary_3yqyl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1104887523]
+visible = false
 shape = SubResource("RectangleShape2D_wujgv")
 
 [node name="DamageNumberSpawner" type="Node2D" parent="." unique_id=1306686378]
@@ -93,3 +96,12 @@ texture_filter = 1
 script = ExtResource("3_xwavj")
 label_settings = ExtResource("4_nenq2")
 metadata/_custom_type_script = "uid://cfi0m5au61iga"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1454842607]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1641512802]
+position = Vector2(0.0625, 0.015625)
+scale = Vector2(1.005, 1.005)
+shape = SubResource("RectangleShape2D_wujgv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

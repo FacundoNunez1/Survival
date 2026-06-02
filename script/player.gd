@@ -4,7 +4,8 @@ extends CharacterBody2D
 const sword_slash_preload = preload("res://scenes/sword_slash.tscn")
 var current_look_dir = "right"
 var can_slash: bool = true
-
+var health: float = 10.0
+var invincible: bool = false
 @export var slash_time: float = 0.2
 @export var sword_return_time: float = 0.5
 @export var weapon_damage: float = 1.0
@@ -12,6 +13,8 @@ var can_slash: bool = true
 const move_speed := 125.0
 func _ready() -> void:
 	add_to_group("player")
+	await get_tree().process_frame
+	update_health_bar()
 
 func _physics_process(delta):
 	var input := Vector2(
@@ -48,6 +51,7 @@ func _physics_process(delta):
 		can_slash = false
 
 func spawn_slash():
+	
 	var sword_slash_var = sword_slash_preload.instantiate()
 
 	sword_slash_var.global_position = global_position
@@ -78,3 +82,23 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		anim_player.play("return_sword")
 	else:
 		can_slash = true
+func update_health_bar():
+	var game = get_tree().get_first_node_in_group("game")
+	if game:
+		var bar = game.get_node("HUD/HealthLabel")
+		if bar:
+			bar.value = health
+func take_damage(damage: float):
+	if invincible:
+		return
+	health -= damage
+	print("Vida actual: ", health)
+	update_health_bar()
+	invincible = true
+	await get_tree().create_timer(0.1).timeout
+	invincible = false
+	if health <= 0:
+		die()
+func die():
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	

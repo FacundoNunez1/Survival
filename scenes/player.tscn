@@ -197,7 +197,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_urp6f"]
-size = Vector2(6.5, 7)
+size = Vector2(8, 9)
 
 [node name="Player" type="CharacterBody2D" unique_id=616626928]
 script = ExtResource("1_i3pqv")
@@ -224,6 +224,8 @@ libraries/ = SubResource("AnimationLibrary_dw050")
 libraries/ = SubResource("AnimationLibrary_ivps1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643302994]
+position = Vector2(0, -0.5)
+scale = Vector2(1.075, 1.075)
 shape = SubResource("RectangleShape2D_urp6f")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1070273718]

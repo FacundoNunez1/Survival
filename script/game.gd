@@ -3,6 +3,7 @@ extends Node2D
 var time_left: float = 60.0
 var score: int = 0
 
+
 func _ready():
 	$Timer.wait_time = 1.0
 	$Timer.start()
