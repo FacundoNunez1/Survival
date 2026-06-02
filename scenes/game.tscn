@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://chk73c6sfv84q" path="res://scenes/enemy.tscn" id="2_feb5d"]
 [ext_resource type="PackedScene" uid="uid://cawmys8rwew10" path="res://scenes/pause_menu.tscn" id="2_iywne"]
 [ext_resource type="Texture2D" uid="uid://cwp6eska38fje" path="res://assets/bgazul.png" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://cgpjxcinxj3ai" path="res://enemy_spawner.gd" id="5_iywne"]
 
 [node name="game" type="Node2D" unique_id=2141728011]
 script = ExtResource("1_fc0e3")
@@ -17,9 +18,6 @@ position = Vector2(597, 269)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1520868449]
 position = Vector2(-2, 0)
 zoom = Vector2(3.23, 3.23)
-
-[node name="Enemy" parent="." unique_id=1530289838 instance=ExtResource("2_feb5d")]
-position = Vector2(276, 121)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1922066521]
 z_index = -2686
@@ -36,3 +34,8 @@ stretch_mode = 1
 [node name="Timer" type="Timer" parent="." unique_id=167668791]
 wait_time = 1.4739999999999998
 autostart = true
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=2075784148]
+script = ExtResource("5_iywne")
+
+[node name="Enemy" parent="EnemySpawner" unique_id=1530289838 instance=ExtResource("2_feb5d")]

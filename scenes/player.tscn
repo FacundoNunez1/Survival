@@ -200,7 +200,6 @@ _data = {
 size = Vector2(6.5, 7)
 
 [node name="Player" type="CharacterBody2D" unique_id=616626928]
-position = Vector2(1, 1)
 script = ExtResource("1_i3pqv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1001326250]

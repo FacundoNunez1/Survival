@@ -10,6 +10,8 @@ var can_slash: bool = true
 @export var weapon_damage: float = 1.0
 
 const move_speed := 125.0
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(delta):
 	var input := Vector2(
@@ -19,8 +21,6 @@ func _physics_process(delta):
 
 	velocity = input * move_speed
 	move_and_slide()
-
-	print(velocity)
 
 	if current_look_dir == "right" and get_global_mouse_position().x < global_position.x:
 		$Sprite2D/flip_anim.play("look_left")
