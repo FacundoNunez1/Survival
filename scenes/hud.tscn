@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bk2scppevx5u5"]
+
+[node name="HUD" type="CanvasLayer" unique_id=13934863]
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1675255639]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = -2.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1780485329]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0

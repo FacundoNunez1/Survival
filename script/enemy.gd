@@ -30,4 +30,5 @@ func take_damage(weapon_damage: float):
 	await get_tree().create_timer(0.5).timeout
 	stunned = false
 	if health <= 0:
+		get_tree().get_first_node_in_group("game").add_score()
 		queue_free()
