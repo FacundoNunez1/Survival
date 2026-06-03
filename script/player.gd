@@ -1,23 +1,21 @@
 extends CharacterBody2D
 
-const sword_slash_preload = preload("res://scenes/sword_slash.tscn")
-var current_look_dir = "right"
-var can_slash: bool = true
-@export var slash_time: float = 0.2
-@export var sword_return_time: float = 0.5
-@export var weapon_damage: float = 1.0
-const move_speed := 125.0
-var health: float = 10.0
-var invincible: bool = false
-
 @onready var dash_component: DashComponent = $DashComponent
+@onready var attack_component: AttackComponent = $AttackComponent
+@onready var health_component: HealthComponent = $HealthComponent
+
+const move_speed := 125.0
+var current_look_dir = "right"
 
 func _ready() -> void:
 	add_to_group("player")
 	dash_component.init(self)
+	attack_component.init(self)
 	dash_component.dash_progress.connect(_on_dash_progress)
+	health_component.health_changed.connect(_on_health_changed)
+	health_component.died.connect(_on_died)
 	await get_tree().process_frame
-	update_health_bar()
+	update_health_bar(health_component.health)
 
 func _physics_process(_delta):
 	dash_component.process(_delta)
@@ -42,11 +40,17 @@ func _physics_process(_delta):
 	else:
 		$Sprite2D/sword.show_behind_parent = true
 		$Sprite2D.frame = 1
-	if Input.is_action_just_pressed("attack") and can_slash:
-		var anim_player = $Sprite2D/sword/AnimationPlayer
-		anim_player.speed_scale = anim_player.get_animation("slash").length / slash_time
-		anim_player.play("slash")
-		can_slash = false
+	if Input.is_action_just_pressed("attack"):
+		attack_component.try_attack($Sprite2D/sword/AnimationPlayer)
+
+func take_damage(damage: float):
+	health_component.take_damage(damage)
+
+func _on_health_changed(new_health: float):
+	update_health_bar(new_health)
+
+func _on_died():
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func _on_dash_progress(value: float):
 	var game = get_tree().get_first_node_in_group("game")
@@ -55,42 +59,15 @@ func _on_dash_progress(value: float):
 		if bar:
 			bar.value = clamp(value, 0.0, 1.0)
 
-func spawn_slash():
-	var sword_slash_var = sword_slash_preload.instantiate()
-	sword_slash_var.global_position = global_position
-	var anim_player = sword_slash_var.get_node("Sprite2D/AnimationPlayer")
-	anim_player.speed_scale = anim_player.get_animation("slash").length / slash_time
-	sword_slash_var.get_node("Sprite2D").flip_v = (
-		get_global_mouse_position().x <= global_position.x
-	)
-	sword_slash_var.weapon_damage = weapon_damage
-	get_parent().add_child(sword_slash_var)
-
-func update_health_bar():
+func update_health_bar(new_health: float):
 	var game = get_tree().get_first_node_in_group("game")
 	if game:
 		var bar = game.get_node("HUD/HealthLabel")
 		if bar:
-			bar.value = health
+			bar.value = new_health
 
-func take_damage(damage: float):
-	if invincible:
-		return
-	health -= damage
-	update_health_bar()
-	invincible = true
-	await get_tree().create_timer(0.5).timeout
-	invincible = false
-	if health <= 0:
-		die()
-
-func die():
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+func spawn_slash():
+	attack_component.spawn_slash()
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	var anim_player = $Sprite2D/sword/AnimationPlayer
-	if anim_name == "slash":
-		anim_player.speed_scale = anim_player.get_animation("return_sword").length / sword_return_time
-		anim_player.play("return_sword")
-	else:
-		can_slash = true
+	attack_component.on_animation_finished(anim_name, $Sprite2D/sword/AnimationPlayer)
