@@ -8,6 +8,9 @@ signal dash_progress(value)
 @export var dash_cooldown: float = 1.0
 @export var double_tap_threshold: float = 0.3
 
+signal dash_started
+signal dash_ended
+
 var is_dashing := false
 var can_dash := true
 var last_tap_time := {}
@@ -36,6 +39,7 @@ func start_dash(direction: String):
 	can_dash = false
 	dash_timer_current = 0.0
 	dash_progress.emit(0.0)
+	dash_started.emit()
 	var dash_dir := Vector2.ZERO
 	match direction:
 		"left": dash_dir = Vector2.LEFT
@@ -45,6 +49,7 @@ func start_dash(direction: String):
 	body.velocity = dash_dir * dash_speed
 	await body.get_tree().create_timer(dash_duration).timeout
 	is_dashing = false
+	dash_ended.emit()
 	await body.get_tree().create_timer(dash_cooldown).timeout
 	can_dash = true
 	dash_progress.emit(1.0)
