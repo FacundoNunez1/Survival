@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var dash_component: DashComponent = $DashComponent
 @onready var attack_component: AttackComponent = $AttackComponent
 @onready var health_component: HealthComponent = $HealthComponent
+var dash_trail: Line2D
 
 const move_speed := 125.0
 var current_look_dir = "right"
@@ -16,6 +17,9 @@ func _ready() -> void:
 	health_component.died.connect(_on_died)
 	await get_tree().process_frame
 	update_health_bar(health_component.health)
+	dash_trail = get_parent().get_node("DashTrail")
+	dash_component.dash_started.connect(func(): dash_trail.activate(self))
+	dash_component.dash_ended.connect(func(): dash_trail.deactivate())
 
 func _physics_process(_delta):
 	dash_component.process(_delta)
