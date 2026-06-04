@@ -48,4 +48,4 @@ func take_damage(weapon_damage: float):
 func spawn_orb():
 	var orb = preload("res://scenes/orb.tscn").instantiate()
 	orb.global_position = global_position
-	get_tree().root.add_child(orb)
+	get_tree().current_scene.add_child(orb)
