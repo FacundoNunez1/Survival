@@ -7,6 +7,7 @@ var dash_trail: Line2D
 
 const move_speed := 125.0
 var current_look_dir = "right"
+var experience: int = 0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -72,6 +73,10 @@ func update_health_bar(new_health: float):
 
 func spawn_slash():
 	attack_component.spawn_slash()
+	
+func add_exp(amount: int):
+	experience += amount
+	print("EXP: ", experience)
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	attack_component.on_animation_finished(anim_name, $Sprite2D/sword/AnimationPlayer)

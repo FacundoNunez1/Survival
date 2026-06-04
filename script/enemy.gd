@@ -42,4 +42,10 @@ func take_damage(weapon_damage: float):
 	stunned = false
 	if health <= 0:
 		get_tree().get_first_node_in_group("game").add_score()
+		spawn_orb()
+		get_tree().get_first_node_in_group("game").add_score()
 		queue_free()
+func spawn_orb():
+	var orb = preload("res://scenes/orb.tscn").instantiate()
+	orb.global_position = global_position
+	get_tree().root.add_child(orb)
